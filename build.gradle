@@ -1,0 +1,144 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+version = '2.3.8'
+group = 'dev.bloodysever'
+base { archivesName = 'bloody-sever2-1.20.1' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+if(project.hasProperty('visualQA')) sourceSets.main.java.srcDir 'src/qa/java'
+if(project.hasProperty('womQA')) sourceSets.main.java.srcDir 'src/womqa/java'
+if(project.hasProperty('womQA')) sourceSets.main.java.exclude '**/*GameTests.java'
+// Newer transitive Forge SPI releases pull SecureModules alongside the
+// SecureJarHandler used by this Forge version, duplicating a Java module.
+configurations.configureEach {
+    resolutionStrategy.force 'net.minecraftforge:forgespi:7.0.1', 'net.minecraftforge:coremods:5.1.2'
+    exclude group: 'net.minecraftforge', module: 'modlauncher'
+    exclude group: 'net.minecraftforge', module: 'securemodules'
+}
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    copyIdeResources = true
+    runs {
+        configureEach {
+            jvmArgs '-Xmx2G'
+            workingDirectory project.file('run')
+            args '-mixin.config=bloodysever.mixins.json'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${buildDir}/createSrgToMcp/output.srg"
+            property 'forge.logging.console.level', 'info'
+            mods { bloodysever { source sourceSets.main } }
+        }
+        client {
+            if(project.hasProperty('perfRecord')) jvmArgs '-XX:StartFlightRecording=filename='+project.file(project.property('perfRecord'))+',settings=profile,dumponexit=true'
+            if(project.hasProperty('allPerfQA')) {property 'bloodysever.allPerfQA','true';property 'bloodysever.perfLabel',project.findProperty('perfLabel') ?: 'test'}
+            if(project.hasProperty('modelMobQA')) property 'bloodysever.modelMobQA','true'
+            if(project.hasProperty('pkmPerf')) property 'bloodysever.pkmPerf','true'
+            if(project.hasProperty('taczScreenshot')) property 'bloodysever.taczScreenshot','true'
+            if(project.hasProperty('sprayQuick')) args '--quickPlaySingleplayer','VisualQA'
+            if(project.hasProperty('galleryQA')) property 'bloodysever.galleryQA','true'
+            if(project.hasProperty('galleryVideo')) property 'bloodysever.galleryVideo','true'
+            if(project.hasProperty('realismQA')) property 'bloodysever.realismQA','true'
+            if(project.hasProperty('cutPreviewQA')) property 'bloodysever.cutPreviewQA','true'
+            if(project.hasProperty('audioQA')) property 'bloodysever.audioQA','true'
+            if(project.hasProperty('clientName')) args '--username', project.property('clientName')
+            if(project.hasProperty('clientDir')) workingDirectory project.file(project.property('clientDir'))
+            if(project.hasProperty('visualQA')) {
+                workingDirectory project.file('run-visual')
+                if(project.hasProperty('armorQA') || project.hasProperty('configQA') || project.hasProperty('multiCutQA') || project.hasProperty('effectsQA') || project.hasProperty('physicsQA') || project.hasProperty('corpseQA'))workingDirectory project.file('run-armor-visual')
+                else if(!project.hasProperty('pkmPerf') && !project.hasProperty('taczScreenshot') && !project.hasProperty('galleryQA') && !project.hasProperty('modelMobQA') && !project.hasProperty('allPerfQA') && !project.hasProperty('realismQA') && !project.hasProperty('cutPreviewQA') && !project.hasProperty('audioQA') && !project.hasProperty('promoQA') && !project.hasProperty('fragmentQA') && !project.hasProperty('poolPerfQA') && !project.hasProperty('langQA') && !project.hasProperty('v2QA') && !project.hasProperty('womVisualQA') && !project.hasProperty('playerStainQA') && !project.hasProperty('katanaQA')) args '--quickPlaySingleplayer', 'VisualQA'
+                args '--width', project.hasProperty('promoQA') || project.hasProperty('galleryQA') ? '1920' : '1280', '--height', project.hasProperty('promoQA') || project.hasProperty('galleryQA') ? '1080' : '800'
+            }
+            if(project.hasProperty('clientDir')) workingDirectory project.file(project.property('clientDir'))
+            if(project.hasProperty('playerQA')) property 'bloodysever.playerQA', 'true'
+            if(project.hasProperty('playerStainQA')) {property 'bloodysever.playerStainQA','true';workingDirectory project.file('run-player-stain-visual')}
+            if(project.hasProperty('katanaQA')) {property 'bloodysever.katanaQA','true';workingDirectory project.file('run-katana-visual')}
+            if(project.hasProperty('promoQA')) {property 'bloodysever.promoQA','true';property 'bloodysever.promoScenes',project.findProperty('promoScenes') ?: '0,1,2,3,4,5,6,7';workingDirectory project.file('run-promo-capture')}
+            if(project.hasProperty('v2QA')) {property 'bloodysever.v2QA','true';workingDirectory project.file('run-v2-visual')}
+            if(project.hasProperty('detailsQA')) property 'bloodysever.detailsQA','true'
+            if(project.hasProperty('langQA')) {property 'bloodysever.langQA','true';workingDirectory project.file('run-lang-visual')}
+            if(project.hasProperty('fragmentQA')) {property 'bloodysever.fragmentQA','true';workingDirectory project.file('run-fragment-visual')}
+            if(project.hasProperty('poolPerfQA')) {property 'bloodysever.poolPerfQA','true';property 'bloodysever.poolLabel',project.findProperty('poolLabel') ?: 'test';property 'bloodysever.poolCount',project.findProperty('poolCount') ?: '256';workingDirectory project.file('run-pool-perf')}
+            if(project.hasProperty('jetQA')) {property 'bloodysever.jetQA','true';workingDirectory project.file('run-jet-visual')}
+            if(project.hasProperty('fallbackQA')) property 'bloodysever.fallbackQA', 'true'
+            if(project.hasProperty('armorQA')) property 'bloodysever.armorQA', 'true'
+            if(project.hasProperty('sliceQA')) { property 'bloodysever.sliceQA', 'true'; workingDirectory project.file(project.findProperty('clientDir') ?: 'run-slice-visual') }
+            if(project.hasProperty('configQA')) { property 'bloodysever.configQA', 'true'; workingDirectory project.file('run-config-visual') }
+            if(project.hasProperty('multiCutQA')) {property 'bloodysever.multiCutQA','true';workingDirectory project.file(project.findProperty('multiCutDir') ?: 'run-multi-visual')}
+            if(project.hasProperty('effectsQA')) {property 'bloodysever.effectsQA','true';workingDirectory project.file(project.findProperty('effectsDir') ?: 'run-effects-visual')}
+            if(project.hasProperty('physicsQA')) {property 'bloodysever.physicsQA','true';workingDirectory project.file(project.findProperty('physicsDir') ?: 'run-rigid-visual')}
+            if(project.hasProperty('corpseQA')) {property 'bloodysever.corpseQA','true';workingDirectory project.file(project.findProperty('corpseDir') ?: 'run-corpse-cut-visual')}
+            if(project.hasProperty('womVisualQA')) {property 'bloodysever.womVisualQA','true';workingDirectory project.file('run-wom-visual')}
+            if(project.hasProperty('qaConnect')) args '--quickPlayMultiplayer', '127.0.0.1:25578'
+            if(project.hasProperty('qaWorld')) args '--quickPlaySingleplayer', project.property('qaWorld')
+        }
+        server { workingDirectory project.file('run-server'); args '--nogui' }
+        gameTestServer { workingDirectory project.file(project.findProperty('gameTestDir') ?: (project.hasProperty('womQA') ? 'run-wom-gametest' : 'run-gametest')); property 'forge.enabledGameTestNamespaces', 'bloodysever' }
+    }
+}
+repositories { maven { url = 'https://maven.aliyun.com/repository/central' }; flatDir { dirs 'libs' } }
+dependencies {
+    minecraft ('net.minecraftforge:forge:1.20.1-' + (project.findProperty('forgeVersion') ?: '47.4.4'))
+    implementation fg.deobf('local:epic-fight:' + (project.findProperty('epicFightVersion') ?: '20.14.17') + '-mc1.20.1-forge')
+    if (project.hasProperty('taczQA')) implementation fg.deobf('local:tacz-forge-1.20.1:1.2.0-hotfix')
+    if(project.hasProperty('womQA')) implementation fg.deobf('local:wom:20.1.8.5.6')
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.register('verifyLanguageResources') {
+    def optionSource = file('src/main/java/dev/bloodysever/ConfigValues.java')
+    def languageFiles = ['zh_cn', 'en_us'].collect { file("src/main/resources/assets/bloodysever/lang/${it}.json") }
+    inputs.files(optionSource, languageFiles)
+    doLast {
+        def matcher = optionSource.getText('UTF-8') =~ /\b[A-Z][A-Z_]*\("([^"]+)",SeverConfig\./
+        def keys = matcher.collect { it[1] }
+        def pages = (keys.size() + 3).intdiv(4) + 1
+        languageFiles.each { source ->
+            def language = new groovy.json.JsonSlurper().parse(source, 'UTF-8')
+            def required = keys.collectMany { ["config.bloodysever.${it}", "config.bloodysever.${it}.hint"] }
+            required.addAll((0..<pages).collect { "config.bloodysever.page.${it}" })
+            required.addAll(['entity.bloodysever.blood_drop', 'entity.bloodysever.blood_decal','config.bloodysever.cutTrajectoryPreview','config.bloodysever.cutTrajectoryPreview.hint','config.bloodysever.scope.local','config.bloodysever.status.savedLocal','config.bloodysever.status.local'])
+            required.addAll(['spray','splatter','pool','drip'].collect { "subtitles.bloodysever.blood_${it}" })
+            def missing = required.findAll { !language[it.toString()]?.toString()?.trim() }
+            if (!missing.isEmpty()) throw new GradleException("Missing translations in ${source.name}: ${missing.join(', ')}")
+            (0..<pages).each { page ->
+                if (language["config.bloodysever.page.${page}".toString()].count('%s') != 2)
+                    throw new GradleException("Invalid page title placeholders in ${source.name}: page ${page}")
+            }
+        }
+        logger.lifecycle("Language coverage passed: ${keys.size()} options, ${pages} pages, 2 languages")
+    }
+}
+tasks.named('check') { dependsOn 'verifyLanguageResources' }
+tasks.register('verifyBloodTextures') {
+    def root=file('src/main/resources/assets/bloodysever/textures/blood')
+    inputs.dir(root)
+    doLast {
+        def names=(0..<24).collect { "splatter_${it}" }+(0..<6).collect { "pool_${it}" }+['drop','gloss','pool']
+        names.each { name ->
+            def path=new File(root,"${name}.png")
+            if(!path.isFile())throw new GradleException("Missing blood texture ${path}")
+            def picture=javax.imageio.ImageIO.read(path)
+            if(picture==null || picture.width!=128 || picture.height!=128 || !picture.colorModel.hasAlpha())throw new GradleException("Invalid blood texture ${path}")
+            if(!new File(root,"${name}.png.mcmeta").isFile())throw new GradleException("Missing blood texture metadata ${name}")
+        }
+        logger.lifecycle('Blood texture validation passed: 24 splatters, 6 pool variants, 3 base textures')
+    }
+}
+tasks.named('check') { dependsOn 'verifyBloodTextures' }
+jar {
+    exclude 'dev/bloodysever/qa/**'
+    exclude '**/Reference*'
+    exclude 'dev/bloodysever/WomCompatibilityTests*'
+    exclude 'dev/bloodysever/WomProjectileTests*'
+    exclude 'dev/bloodysever/*GameTests*'
+    manifest { attributes 'MixinConfigs': 'bloodysever.mixins.json' }
+    finalizedBy 'reobfJar'
+}
+
+
+
+
+
+
+if (project.hasProperty('taczQA')) sourceSets.main.java.srcDir 'src/taczqa/java'
+

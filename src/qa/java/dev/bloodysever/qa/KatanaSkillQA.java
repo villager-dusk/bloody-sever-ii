@@ -1,0 +1,24 @@
+package dev.bloodysever.qa;
+import dev.bloodysever.*;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.item.*;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import yesman.epicfight.skill.SkillSlots;
+@Mod.EventBusSubscriber(modid=BloodySever.ID,value=Dist.CLIENT)
+public final class KatanaSkillQA {
+    static int stage,age,index,passes;static volatile net.minecraft.world.entity.monster.Zombie target;static volatile String result;
+    @SubscribeEvent public static void tick(TickEvent.ClientTickEvent event){
+        if(event.phase!=TickEvent.Phase.END || !Boolean.getBoolean("bloodysever.katanaQA"))return;var mc=Minecraft.getInstance();age++;mc.options.pauseOnLostFocus=false;
+        if(stage==0 && mc.screen instanceof net.minecraft.client.gui.screens.TitleScreen){mc.options.renderDistance().set(4);mc.options.simulationDistance().set(5);mc.options.framerateLimit().set(60);var settings=new net.minecraft.world.level.LevelSettings("Katana actual skill QA",net.minecraft.world.level.GameType.CREATIVE,false,net.minecraft.world.Difficulty.NORMAL,true,new net.minecraft.world.level.GameRules(),net.minecraft.world.level.WorldDataConfiguration.DEFAULT);mc.createWorldOpenFlows().createFreshLevel("Katana-"+System.currentTimeMillis(),settings,new net.minecraft.world.level.levelgen.WorldOptions(42,false,false),a->a.registryOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET).getHolderOrThrow(net.minecraft.world.level.levelgen.presets.WorldPresets.FLAT).value().createWorldDimensions());stage=1;age=0;}
+        else if(stage==1 && mc.player!=null && age>50){mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);mc.getSingleplayerServer().execute(()->{var level=mc.getSingleplayerServer().overworld();level.setDayTime(6000);level.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(false,mc.getSingleplayerServer());SeverConfig.CHANCE.set(1.0);SeverConfig.WEAPON_CUTS.set(true);SeverConfig.DAMAGE.set(0.0);});stage=2;age=0;}
+        else if(stage==2 && age>15){int test=index;result=null;mc.getSingleplayerServer().execute(()->{var level=mc.getSingleplayerServer().overworld();var all=new java.util.ArrayList<net.minecraft.world.entity.Entity>();level.getAllEntities().forEach(all::add);for(var e:all)if(!(e instanceof net.minecraft.world.entity.player.Player))e.discard();var p=level.players().get(0);p.teleportTo(level,0,-60,0,0,0);p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);p.setSprinting((test&2)!=0);p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("epicfight","uchigatana"))));var pp=(yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch)Bones.patch(p);pp.toMode(yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch.PlayerMode.EPICFIGHT,true);var cap=yesman.epicfight.world.capabilities.EpicFightCapabilities.getItemStackCapability(p.getMainHandItem());cap.changeWeaponInnateSkill(pp,p.getMainHandItem());target=EntityType.ZOMBIE.create(level);target.setPos(0,-60,1.5);target.setNoAi(true);target.setNoGravity(true);target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000);target.setHealth(1000);level.addFreshEntity(target);});stage=3;age=0;}
+        else if(stage==3 && age>20){int test=index;mc.getSingleplayerServer().execute(()->{var p=mc.getSingleplayerServer().overworld().players().get(0);p.setSprinting((test&2)!=0);var pp=(yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch)Bones.patch(p);pp.getSkill(SkillSlots.WEAPON_PASSIVE).getDataManager().setData(yesman.epicfight.skill.SkillDataKeys.SHEATH.get(),(test&1)!=0);((yesman.epicfight.skill.weaponinnate.BattojutsuSkill)pp.getSkill(SkillSlots.WEAPON_INNATE).getSkill()).playSkillAnimation(pp);System.out.println("KATANA_ACTUAL_START case="+test+" sheathed="+((test&1)!=0)+" sprint="+((test&2)!=0));});stage=4;age=0;}
+        else if(stage==4 && age>70){int test=index;mc.getSingleplayerServer().execute(()->{boolean hurt=target.getHealth()<1000,cut=!CutHistory.get(target).isEmpty();result="case="+test+" hurt="+hurt+" cut="+cut+" health="+target.getHealth();});stage=5;age=0;}
+        else if(stage==5 && result!=null){System.out.println("KATANA_ACTUAL_RESULT "+result);if(result.contains("hurt=true cut=true"))passes++;net.minecraft.client.Screenshot.grab(mc.gameDirectory,"katana-case-"+index+".png",mc.getMainRenderTarget(),m->{});if(++index<4){stage=2;age=0;}else{System.out.println("KATANA_ACTUAL_DONE passed="+passes+"/4");stage=6;age=0;}}
+        else if(stage==6 && age>20)mc.stop();
+    }
+}

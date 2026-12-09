@@ -1,0 +1,70 @@
+{
+  "blood_spray": {
+    "subtitle": "subtitles.bloodysever.blood_spray",
+    "sounds": [
+      {
+        "name": "bloodysever:blood/spray_1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "bloodysever:blood/spray_2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "bloodysever:blood/spray_3",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "blood_splatter": {
+    "subtitle": "subtitles.bloodysever.blood_splatter",
+    "sounds": [
+      {
+        "name": "bloodysever:blood/splatter_1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "bloodysever:blood/splatter_2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "bloodysever:blood/splatter_3",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "blood_pool": {
+    "subtitle": "subtitles.bloodysever.blood_pool",
+    "sounds": [
+      {
+        "name": "bloodysever:blood/pool_1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "bloodysever:blood/pool_2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "bloodysever:blood/pool_3",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "blood_drip": {
+    "subtitle": "subtitles.bloodysever.blood_drip",
+    "sounds": [
+      {
+        "name": "bloodysever:blood/drip_1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "bloodysever:blood/drip_2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "bloodysever:blood/drip_3",
+        "attenuation_distance": 12
+      }
+    ]
+  }
+}

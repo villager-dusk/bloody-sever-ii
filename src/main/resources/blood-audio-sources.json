@@ -1,0 +1,154 @@
+{
+  "retrieved": "2026-11-17",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "processing": "Excerpt, silence trimming, mono conversion, 44.1 kHz resampling, light high/low-pass filtering, level matching and click-prevention fades. No synthesized layers.",
+  "packs": {
+    "shortwater": {
+      "title": "6 Short water splashes",
+      "author": "ezwa; edits/submission by qubodup",
+      "url": "https://opengameart.org/content/6-short-water-splashes",
+      "license": "CC0-1.0"
+    },
+    "wet": {
+      "title": "8 wet squish, slurp impacts",
+      "author": "Independent.nu; submitted by qubodup",
+      "url": "https://opengameart.org/node/2547",
+      "license": "CC0-1.0"
+    },
+    "water": {
+      "title": "40 CC0 water / splash / slime SFX",
+      "author": "rubberduck",
+      "url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+      "license": "CC0-1.0"
+    },
+    "drip": {
+      "title": "Dripping water loop",
+      "author": "Independent.nu; submitted by qubodup",
+      "url": "https://opengameart.org/content/dripping-water-loop",
+      "license": "CC0-1.0"
+    }
+  },
+  "files": [
+    {
+      "output": "assets/bloodysever/sounds/blood/spray_1.ogg",
+      "source_pack": "shortwater",
+      "original": "shortwater/water_splash-01.flac",
+      "source_sha256": "9bdc7921e76e22753368a5d239bd3f5e6a204ef8eae33d469c8c8bac426d9fd8",
+      "start_seconds": 0.02112,
+      "duration_seconds": 0.66,
+      "gain": 2.2679495811462402,
+      "output_sha256": "5e798fa6b4f0bcf87ec3ce913e84a4b4d07dd8afcd355f6c402df36b043ce9dd"
+    },
+    {
+      "output": "assets/bloodysever/sounds/blood/spray_2.ogg",
+      "source_pack": "shortwater",
+      "original": "shortwater/water_splash-02.flac",
+      "source_sha256": "c0c2c6e6fa113138a71b9966a456bea844dbb955f0ed7b95a01777cb62fd7461",
+      "start_seconds": 0.02112,
+      "duration_seconds": 0.3974829931972789,
+      "gain": 2.2679498195648193,
+      "output_sha256": "3d7c40f5e8f6d12367c8495bc32f1363ef2b88dba9ebf903c43a6160b69c951f"
+    },
+    {
+      "output": "assets/bloodysever/sounds/blood/spray_3.ogg",
+      "source_pack": "shortwater",
+      "original": "shortwater/water_splash-03.flac",
+      "source_sha256": "a22c5cac675fa60aaff8d907acf7627f1e9dcc337798ff4eb34f2f8e7a4c9e2e",
+      "start_seconds": 0,
+      "duration_seconds": 0.66,
+      "gain": 8.281896591186523,
+      "output_sha256": "4e640e8f6e3d31c1b695baa74572825b5bc231aaf90e9c9b58bcd281b2938fc0"
+    },
+    {
+      "output": "assets/bloodysever/sounds/blood/splatter_1.ogg",
+      "source_pack": "wet",
+      "original": "wet/impactsplat07.mp3.flac",
+      "source_sha256": "adae57b90523d754a7b0221876d1c3e4c7b90d5ded732af4895c5b8d0489b640",
+      "start_seconds": 0.04175,
+      "duration_seconds": 0.36,
+      "gain": 0.6449021697044373,
+      "output_sha256": "3f30170edb52eb1f6d0c3fb29b536c74dcaa5df54e846e3d552b11575b3c5947"
+    },
+    {
+      "output": "assets/bloodysever/sounds/blood/splatter_2.ogg",
+      "source_pack": "wet",
+      "original": "wet/impactsplat08.mp3.flac",
+      "source_sha256": "08620cd7dbeaa27cff28a5295846ee9079be7ec6c83725a4af568b9dcc0d045d",
+      "start_seconds": 0.04921,
+      "duration_seconds": 0.48,
+      "gain": 0.566616952419281,
+      "output_sha256": "eaf72672a974f659422998ec8df23a403f7e68dec14ecdfd5d85264c1d4992bb"
+    },
+    {
+      "output": "assets/bloodysever/sounds/blood/splatter_3.ogg",
+      "source_pack": "wet",
+      "original": "wet/impactsplat04.mp3.flac",
+      "source_sha256": "7b97739eb84703bf9158e909c9edb33731ba9cde7b96a3a21304a67ffbebf6e7",
+      "start_seconds": 0.12964,
+      "duration_seconds": 0.64,
+      "gain": 0.7918350100517273,
+      "output_sha256": "6172171f5d0509b8b44bc3d8967b760aa86042e59e8867a20a7a43e1b39b8582"
+    },
+    {
+      "output": "assets/bloodysever/sounds/blood/pool_1.ogg",
+      "source_pack": "water",
+      "original": "water/splash_02.ogg",
+      "source_sha256": "eab0bb4bc01386528ba1e6244c6fd8940ee8d3c91ddb9e9cfea186e8560e04de",
+      "start_seconds": 0.01332,
+      "duration_seconds": 0.62,
+      "gain": 0.673750638961792,
+      "output_sha256": "4c5b016a0756fc8174a7bbbeecf04b1b27d125795a6f2608c835cbeff4ff014e"
+    },
+    {
+      "output": "assets/bloodysever/sounds/blood/pool_2.ogg",
+      "source_pack": "water",
+      "original": "water/splash_03.ogg",
+      "source_sha256": "ae2cff9a47934ece590dda45ff18acf89c5c98cb5497ce71c50b3a315b225a94",
+      "start_seconds": 0.02422,
+      "duration_seconds": 0.65,
+      "gain": 0.6763505935668945,
+      "output_sha256": "93c685788c03127f9b61bfbc96c9e2430649522efc146da6581674a8b71d3804"
+    },
+    {
+      "output": "assets/bloodysever/sounds/blood/pool_3.ogg",
+      "source_pack": "water",
+      "original": "water/splash_06.ogg",
+      "source_sha256": "3581e5bee7307cbe6be17715714029259685ba283cb3423938378506b386afb4",
+      "start_seconds": 0.00313,
+      "duration_seconds": 0.44,
+      "gain": 0.7619073390960693,
+      "output_sha256": "15e7a702f74543af56fbce9af68ad584949750f993920396ac75ad748cfcd293"
+    },
+    {
+      "output": "assets/bloodysever/sounds/blood/drip_1.ogg",
+      "source_pack": "drip",
+      "original": "atmosbasement.mp3_.flac",
+      "source_sha256": "247c0ef181c8ba8d190a6194f6ea02d9defb23b70194c52c7f9187b5b7b1cc61",
+      "start_seconds": 5.48,
+      "duration_seconds": 0.3,
+      "gain": 2.1515235900878906,
+      "output_sha256": "0e90a2608ec5b15290e884e5f50fb606c0ac9b5b6625a02db448d3ce9a0f07f2"
+    },
+    {
+      "output": "assets/bloodysever/sounds/blood/drip_2.ogg",
+      "source_pack": "drip",
+      "original": "atmosbasement.mp3_.flac",
+      "source_sha256": "247c0ef181c8ba8d190a6194f6ea02d9defb23b70194c52c7f9187b5b7b1cc61",
+      "start_seconds": 15.55,
+      "duration_seconds": 0.32,
+      "gain": 2.0352354049682617,
+      "output_sha256": "fb06d9860214a5f4c8413add7dd27e3e951d2fb891f54d995e198f1abd8cbae7"
+    },
+    {
+      "output": "assets/bloodysever/sounds/blood/drip_3.ogg",
+      "source_pack": "drip",
+      "original": "atmosbasement.mp3_.flac",
+      "source_sha256": "247c0ef181c8ba8d190a6194f6ea02d9defb23b70194c52c7f9187b5b7b1cc61",
+      "start_seconds": 17.49,
+      "duration_seconds": 0.3,
+      "gain": 3.4969024658203125,
+      "output_sha256": "332fe1d0acfe57c243aed41136fce5aab5ac3d6b6cc3684d98bf18a51f95c1f2"
+    }
+  ]
+}

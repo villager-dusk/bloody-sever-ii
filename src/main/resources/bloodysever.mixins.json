@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.bloodysever.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "ProjectileContactMixin",
+    "CorpseAttackMixin",
+    "CorpsePhaseMixin",
+    "HitStopPlayerMixin"
+  ],
+  "client": [
+    "DeathParticlesMixin",
+    "WaterTintMixin",
+    "LivingRendererMixin",
+    "AnimatedMeshMixin",
+    "FirstPersonRendererMixin",
+    "VanillaPartMixin",
+    "WearableArmorMixin",
+    "VanillaArmorMixin",
+    "DragonRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
